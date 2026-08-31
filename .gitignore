@@ -1,0 +1,28 @@
+.env
+.env.*
+!.env.example
+
+# rclone
+rclone.conf
+**/rclone.conf
+
+# Node.js
+node_modules/
+
+# Python
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+
+# Java 
+target/
+*.class
+
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# VS Code
+.history/
+.vscode/

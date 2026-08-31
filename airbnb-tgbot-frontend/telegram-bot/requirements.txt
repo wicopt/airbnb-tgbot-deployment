@@ -1,0 +1,5 @@
+aiogram
+aio-pika
+python-dotenv
+asyncpg
+httpx

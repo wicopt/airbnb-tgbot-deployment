@@ -1,0 +1,22 @@
+# docker-compose.yml
+services:
+tg-service:
+    image: ghcr.io/wicopt/airbnb-tgbot/tg-service:latest
+    container_name: tg-service
+    environment:
+      AUTH_URL: ${AUTH_URL}
+      RABBITMQ_URL: ${RABBITMQ_URL}
+      BACKEND_URL: ${BACKEND_URL}
+      BOT_TOKEN: ${BOT_TOKEN}
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - public
+networks:
+  public: 
+    driver: bridge
+
